@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JANUS — the two-faced word game</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <section id="screen-start" class="screen">
+        <h1 class="title">JANUS</h1>
+        <p class="subtitle">the two-faced word game</p>
+        <div class="tile-demo" aria-hidden="true">
+          <div class="tile demo"><span class="face front">A</span><span class="face back">E</span></div>
+        </div>
+        <ol class="how">
+          <li>Every tile carries <b>two letters</b>: a big face and a small corner face.</li>
+          <li>Click the <b>big letter</b> to play it, or the <b>corner letter</b> to play its other face.</li>
+          <li>Spell a word of 3+ letters, then press <b>Enter</b> to score it.</li>
+          <li>Right-click a tile to flip it and swap which face is up.</li>
+          <li>Corner letters score double. The longer the word, the bigger the payout.</li>
+        </ol>
+        <p class="timer-choice">You have <b>150 seconds</b>. Make every face count.</p>
+        <button id="btn-start" class="primary">Start game</button>
+        <button id="btn-how" class="secondary">How to play</button>
+        <p class="hint">Keyboard works too: type letters, <b>Backspace</b> to undo, <b>Enter</b> to score. <span id="dict-count"></span></p>
+      </section>
+
+      <section id="screen-how" class="screen hidden">
+        <h1 class="title">How to play</h1>
+        <ol class="how">
+          <li>JANUS deals <b>16 double-faced tiles</b>. Each tile shows one letter big, and hides another in its corner.</li>
+          <li>Build a word by picking tiles in order. Click a tile's <b>big letter</b> to play the face you see, or its <b>corner letter</b> to play the face it hides — the tile flips to match.</li>
+          <li>You may also <b>right-click</b> any tile to flip it freely before you play it.</li>
+          <li>Press <b>Enter</b> (or “Score it”) when your word is 3 letters or longer. If it is in the dictionary, it scores and the tiles you used are replaced.</li>
+          <li><b>Hidden faces score double</b>: the corner letter you played earns +2 per use.</li>
+          <li>Long words pay much more than short ones: 3–4 letters score 1 point per letter; 5 pays 8; 6 pays 12; 7 pays 18; 8+ pays 25.</li>
+          <li>Words of 5+ letters also <b>buy back time</b>: one extra second per letter over four.</li>
+          <li>Stuck on a dead board? Hit <b>“Reroll”</b>: the tiles you are not using are replaced, but your score, words and the clock all stay.</li>
+          <li>The clock gives you <b>150 seconds</b>. When it runs out, Janus turns his face and the round ends.</li>
+        </ol>
+        <button id="btn-how-back" class="primary">Back</button>
+      </section>
+
+      <section id="screen-game" class="screen hidden">
+        <header class="hud">
+          <div class="hud-item"><span class="hud-label">Score</span><span id="score" class="hud-value">0</span></div>
+          <div class="hud-item"><span class="hud-label">Time</span><span id="time" class="hud-value">2:30</span></div>
+          <div class="hud-item"><span class="hud-label">Words</span><span id="found-count" class="hud-value">0</span></div>
+        </header>
+        <div id="word" class="word" aria-live="polite"></div>
+        <div id="board" class="board"></div>
+        <div class="actions">
+          <button id="btn-undo" class="secondary">Undo</button>
+          <button id="btn-clear" class="secondary">Clear</button>
+          <button id="btn-shuffle" class="secondary">Reroll</button>
+          <button id="btn-submit" class="primary">Score it</button>
+        </div>
+        <p class="found-label">Scored words</p>
+        <ul id="found-list" class="found"></ul>
+      </section>
+
+      <section id="screen-end" class="screen hidden">
+        <h1 class="title">Time's up</h1>
+        <p class="subtitle">Janus has turned his face</p>
+        <div class="final">
+          <div class="final-row"><span>Final score</span><b id="final-score">0</b></div>
+          <div class="final-row"><span>Words scored</span><b id="final-words">0</b></div>
+          <div class="final-row"><span>Best word</span><b id="final-best">—</b></div>
+          <div class="final-row"><span>Longest word</span><b id="final-longest">—</b></div>
+        </div>
+        <button id="btn-again" class="primary">Play again</button>
+      </section>
+    </main>
+    <!-- Classic scripts (no ES modules) so the game runs straight from file:// -->
+    <script>
+      window.__errors = [];
+      window.addEventListener("error", (e) => window.__errors.push(String(e.message)));
+    </script>
+    <script src="./src/words.js"></script>
+    <script src="./src/world.js"></script>
+    <script src="./src/render.js"></script>
+    <script src="./src/main.js"></script>
+  </body>
+</html>
